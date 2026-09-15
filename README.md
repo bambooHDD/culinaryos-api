@@ -88,3 +88,18 @@ Der Aufbau folgt einer festen Reihenfolge, dokumentiert im internen Planungsdoku
 ## Deployment
 
 Läuft als eigenständige Coolify-Application auf demselben Server wie Postgres, MinIO und Authentik — internes Docker-Netz für API↔DB/Storage, öffentliche Domain (`api.…`) für Mobile-Clients und browserseitige Calls.
+
+# Dev
+## Docker-Image bauen und starten
+
+```bash
+docker build -t cos-api:latest .
+```
+
+```bash
+docker run --rm -p 3000:3000 --env-file .env --name cos-api-test cos-api:latest
+```
+
+```bash
+curl http://localhost:3000
+```

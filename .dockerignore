@@ -1,0 +1,27 @@
+# Dependencies (werden im Image neu installiert)
+node_modules
+
+# Build-Output (entsteht erst im Container)
+dist
+tsconfig.build.tsbuildinfo
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Git
+.git
+.gitignore
+
+# IDE / OS
+.idea
+.vscode
+.DS_Store
+
+# Doku, nicht laufzeitrelevant
+README.md
+CLAUDE.md
+
+# Tests (nicht Teil des Production-Builds)
+test
