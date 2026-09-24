@@ -1,4 +1,8 @@
 import { Module } from '@nestjs/common';
+import { drizzleProvider } from './drizzle.provider.js';
 
-@Module({})
+@Module({
+  providers: [drizzleProvider],
+  exports: [drizzleProvider],
+})
 export class DbModule {}

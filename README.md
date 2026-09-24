@@ -29,7 +29,7 @@ Früher Aufbau. Grundgerüst steht (Modulstruktur angelegt, App startet), fachli
 npm install
 
 # lokale Postgres für die Entwicklung
-docker run -e POSTGRES_PASSWORD=dev -p 5432:5432 postgres:16
+docker run --rm --name cos-test-deb -e POSTGRES_PASSWORD=dev -e POSTGRES_DB=culinaryos -p 5432:5432 postgres:16
 
 npm run start:dev
 ```
