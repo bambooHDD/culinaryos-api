@@ -8,7 +8,9 @@ import { DRIZZLE } from '../db/drizzle.provider.js';
 import { PostgresJsDatabase } from 'drizzle-orm/postgres-js';
 import * as dbSchema from '../db/schema.js';
 import { sql } from 'drizzle-orm';
+import { Public } from '../auth/public.decorator.js';
 
+@Public()
 @Controller('health')
 export class HealthController {
   constructor(

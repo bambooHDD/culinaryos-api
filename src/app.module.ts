@@ -14,18 +14,24 @@ import { DbModule } from './db/db.module.js';
 import { z } from 'zod';
 import { HealthModule } from './health/health.module.js';
 
-const emtpyToUndefined = (v: unknown) => (v === '' ? undefined : v);
+const emptyToUndefined = (v: unknown) => (v === '' ? undefined : v);
 
 const envSchema = z.object({
   NODE_ENV: z.preprocess(
-    emtpyToUndefined,
+    emptyToUndefined,
     z.enum(['development', 'production', 'test']).default('development'),
   ),
   PORT: z.preprocess(
-    emtpyToUndefined,
+    emptyToUndefined,
     z.coerce.number().int().positive().default(3000),
   ),
-  DATABASE_URL: z.string().url(),
+  DATABASE_URL: z.url('Not an URL'),
+  AUTHENTIK_ISSUER: z.url('Not an URL'),
+  AUTHENTIK_AUDIENCE: z
+    .string('Not a string')
+    .min(1, 'To short')
+    .max(255, 'To long'),
+  AUTHENTIK_JWKS_URI: z.url('Not an URL'),
 });
 
 @Module({

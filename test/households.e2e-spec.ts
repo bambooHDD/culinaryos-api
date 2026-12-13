@@ -7,7 +7,7 @@ interface HouseholdsE2eSpec {
   id: string;
   name: string;
 }
-
+// TODO Tests anpassen für authguard
 describe('HouseholdsController (e2e)', () => {
   let app: INestApplication;
 
@@ -22,20 +22,20 @@ describe('HouseholdsController (e2e)', () => {
 
   it('should create a new household', async () => {
     const { id } = (
-        await request(app.getHttpServer())
-            .post('/households')
-            .send({ name: 'Test Household' })
-            .expect(201)
+      await request(app.getHttpServer())
+        .post('/households')
+        .send({ name: 'Test Household' })
+        .expect(201)
     ).body as HouseholdsE2eSpec;
 
     await request(app.getHttpServer())
       .get(`/households/${id}`)
       .expect(200)
-        .expect((res) => {
-          const body = res.body as HouseholdsE2eSpec;
-          expect(body).toHaveProperty('id');
-          expect(body.name).toBe('Test Household');
-        });
+      .expect((res) => {
+        const body = res.body as HouseholdsE2eSpec;
+        expect(body).toHaveProperty('id');
+        expect(body.name).toBe('Test Household');
+      });
   });
 
   afterEach(async () => {

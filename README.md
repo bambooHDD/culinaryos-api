@@ -27,14 +27,56 @@ Früher Aufbau. Grundgerüst steht (Modulstruktur angelegt, App startet), fachli
 
 ```bash
 npm install
+cp .env.example .env   # Werte eintragen, v.a. DATABASE_URL
 
-# lokale Postgres für die Entwicklung
-docker run --rm --name cos-test-deb -e POSTGRES_PASSWORD=dev -e POSTGRES_DB=culinaryos -p 5432:5432 postgres:16
+# lokale Postgres starten (siehe Abschnitt „Lokale Datenbank")
+docker start culinaryos-db
 
 npm run start:dev
 ```
 
 Läuft danach auf `http://localhost:3000`.
+
+## Lokale Datenbank
+
+Dauerhafter Postgres-16-Container für die Entwicklung. Die Daten liegen im Volume `culinaryos-pgdata` und überleben Stop/Neustart. Das Passwort muss zu `DATABASE_URL` in der `.env` passen:
+
+```
+DATABASE_URL=postgresql://postgres:<passwort>@localhost:5432/culinaryos
+```
+
+**Einmalig anlegen:**
+
+```bash
+docker run -d --name culinaryos-db --restart unless-stopped \
+  -e POSTGRES_USER=postgres \
+  -e POSTGRES_PASSWORD=<passwort> \
+  -e POSTGRES_DB=culinaryos \
+  -p 5432:5432 \
+  -v culinaryos-pgdata:/var/lib/postgresql/data \
+  postgres:16
+```
+
+**Alltag:**
+
+| Befehl | Zweck |
+|---|---|
+| `docker start culinaryos-db` | Container starten |
+| `docker stop culinaryos-db` | Container stoppen |
+| `docker ps --filter name=culinaryos-db` | Läuft er? |
+| `docker exec culinaryos-db pg_isready -U postgres -d culinaryos` | Nimmt die DB Verbindungen an? |
+| `docker exec -it culinaryos-db psql -U postgres -d culinaryos` | SQL-Shell öffnen |
+| `docker logs -f culinaryos-db` | Logs ansehen |
+
+**Komplett zurücksetzen** (löscht alle lokalen Daten!):
+
+```bash
+docker rm -f culinaryos-db
+docker volume rm culinaryos-pgdata
+# danach „Einmalig anlegen" erneut ausführen
+```
+
+> Port 5432 darf nicht von einem anderen Container belegt sein (z.B. eine andere Projekt-DB). Im Zweifel mit `docker ps` prüfen.
 
 ## Scripts
 
